@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fareaudit
+      POSTGRES_PASSWORD: fareaudit
+      POSTGRES_DB: fareaudit
+    ports:
+      - "5435:5432"
+    volumes:
+      - fareaudit_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fareaudit -d fareaudit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fareaudit_pg:
